@@ -399,7 +399,8 @@ export class CircularGalleryApp {
   } = {}) {
     this.container = container;
     this.items = items;
-    this.bend = bend;
+    this.baseBend = bend;
+    this.bend = this.getResponsiveBend();
     this.textColor = textColor;
     this.borderRadius = borderRadius;
     this.font = font;
@@ -410,6 +411,13 @@ export class CircularGalleryApp {
 
     this.onCheckDebounce = debounce(this.onCheck.bind(this), 200);
     this.init();
+  }
+
+  getResponsiveBend() {
+    const isMobile = (typeof window !== 'undefined' && window.innerWidth <= 768) ||
+                     (this.container && this.container.clientWidth > 0 && this.container.clientWidth <= 768);
+    // On phones, keep images straight and level (bend = 0 eliminates arc plunge and tilt)
+    return isMobile ? 0 : this.baseBend;
   }
 
   init() {
@@ -628,6 +636,7 @@ export class CircularGalleryApp {
       width: this.container.clientWidth || window.innerWidth,
       height: this.container.clientHeight || 520
     };
+    this.bend = this.getResponsiveBend();
     this.renderer.setSize(this.screen.width, this.screen.height);
     this.camera.perspective({
       aspect: this.screen.width / this.screen.height
@@ -637,7 +646,10 @@ export class CircularGalleryApp {
     const width = height * this.camera.aspect;
     this.viewport = { width, height };
     if (this.medias) {
-      this.medias.forEach(media => media.onResize({ screen: this.screen, viewport: this.viewport }));
+      this.medias.forEach(media => {
+        media.bend = this.bend;
+        media.onResize({ screen: this.screen, viewport: this.viewport });
+      });
     }
   }
 

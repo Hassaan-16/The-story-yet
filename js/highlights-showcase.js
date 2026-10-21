@@ -11,7 +11,7 @@ import { HIGHLIGHTS_PHOTOS } from './media-manifest.js';
 
   const TARGET_IMAGE_SRC = 'assets/highlights/20260213_122049.jpg';
   const TARGET_TITLE = 'M. Hassaan Bin Saqib';
-  const TARGET_SPECS = 'Field Archive · Optics 35mm';
+  const TARGET_SPECS = 'Field Archive · February, 2026';
 
   function initSingleHighlight() {
     const pane = document.getElementById('overviewHighlights');

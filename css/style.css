@@ -1953,22 +1953,56 @@ main:not(#spaMain) {
   color: var(--grey-mid);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  line-height: 1.6;
 }
 
 @media (max-width: 640px) {
+  .comic-footer {
+    padding: 3rem 1.2rem 3.5rem;
+  }
+  .footer-legal {
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+@media (max-width: 768px) {
   .hero-banana-banner {
     padding-top: var(--header-h);
-    padding-bottom: 2.5rem;
+    padding-bottom: 0;
+  }
+  .hero-banana-bg-stage {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - var(--header-h));
+    height: calc(100dvh - var(--header-h));
+    min-height: calc(100dvh - var(--header-h));
+    overflow: hidden;
+    background-color: #ffffff;
   }
   .hero-banana-bg-img {
-    min-height: 260px;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    aspect-ratio: auto;
+    padding-top: 0;
+    margin: 0;
+    box-sizing: border-box;
+    object-fit: cover;
+    object-position: center center;
+    transform: none;
+    filter: contrast(1.02);
   }
   .hero-name-overlay {
-    padding-top: 0.85rem;
+    padding-top: clamp(1rem, 3.5vw, 1.8rem);
   }
   .hero-bottom-details {
-    margin-top: 1.5rem;
+    margin-top: 2.5rem;
+    padding-bottom: 3rem;
   }
+}
+
+@media (max-width: 640px) {
   .hero-cta-group,
   .contact-actions-row {
     flex-direction: column;
@@ -2045,6 +2079,39 @@ main:not(#spaMain) {
   letter-spacing: -0.02em;
   color: var(--ink-black);
   margin-bottom: 0.6rem;
+}
+
+.comic-showcase-title--flanked {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 2vw, 1.25rem);
+  text-align: center;
+}
+
+.showcase-title-star {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72em;
+  line-height: 1;
+  color: inherit;
+  user-select: none;
+}
+
+.showcase-title-text {
+  display: inline-block;
+  line-height: 1.15;
+}
+
+@media (max-width: 640px) {
+  .comic-showcase-title--flanked {
+    gap: 0.45rem;
+  }
+  .showcase-title-star {
+    font-size: 0.62em;
+  }
 }
 
 .comic-showcase-sub {
@@ -3164,12 +3231,26 @@ body.gallery-page .footer-legal {
 }
 
 .dock-music-svg {
-  width: 14px;
-  height: 14px;
-  fill: #ffe500;
-  stroke: #ffe500;
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  min-height: 15px;
   filter: drop-shadow(0 0 4px rgba(255, 229, 0, 0.5));
   display: block;
+  flex-shrink: 0;
+}
+
+.dock-music-svg path {
+  fill: none !important;
+  stroke: #ffe500 !important;
+  stroke-width: 2px !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.dock-music-svg circle {
+  fill: #ffe500 !important;
+  stroke: #ffe500 !important;
 }
 
 .dock-source-tag {
@@ -3224,8 +3305,15 @@ body.gallery-page .footer-legal {
   cursor: pointer;
   font-size: 0.72rem;
   line-height: 1;
+  padding: 0;
   transition: all 0.15s ease;
   box-shadow: 1px 1px 0px var(--ink-black);
+}
+
+.dock-btn-icon {
+  display: block;
+  pointer-events: none;
+  flex-shrink: 0;
 }
 
 .dock-btn:hover {
@@ -3254,23 +3342,27 @@ body.gallery-page .footer-legal {
 
 @media (max-width: 640px) {
   .audio-mini-dock {
-    height: 36px;
-    padding: 0 0.8rem;
+    height: 38px;
+    padding: 0 0.85rem;
+  }
+  .dock-track-info {
+    max-width: calc(100% - 130px);
+    gap: 0.55rem;
   }
   .dock-source-tag {
-    font-size: 0.58rem;
-    padding: 0.1rem 0.35rem;
+    font-size: 0.65rem;
+    padding: 0.12rem 0.4rem;
   }
   .dock-track-name {
-    font-size: 0.68rem;
+    font-size: 0.72rem;
   }
   .dock-btn {
-    width: 25px;
-    height: 24px;
-    font-size: 0.65rem;
+    width: 28px;
+    height: 26px;
+    font-size: 0.72rem;
   }
   .dock-btn--play {
-    width: 28px;
+    width: 32px;
   }
 }
 

@@ -5,6 +5,9 @@
 (function () {
   'use strict';
 
+  const DOCK_PLAY_ICON = '<svg class="dock-btn-icon" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>';
+  const DOCK_PAUSE_ICON = '<svg class="dock-btn-icon" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="4.5" height="16" rx="1"/><rect x="14.5" y="4" width="4.5" height="16" rx="1"/></svg>';
+
   function initAudioDock() {
     const dock = document.getElementById('audioMiniDock');
     if (!dock) return;
@@ -33,9 +36,9 @@
         trackNameEl.title = `${track.title} by ${track.artist}`;
       }
 
-      // Update play/pause icon
+      // Update play/pause icon with vector SVG to prevent phone/Samsung OS emoji fallback
       if (playBtn) {
-        playBtn.textContent = isPlaying ? '⏸' : '▶';
+        playBtn.innerHTML = isPlaying ? DOCK_PAUSE_ICON : DOCK_PLAY_ICON;
         playBtn.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
       }
 
