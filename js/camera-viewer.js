@@ -181,6 +181,7 @@ import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
         cameraGroup.rotation.x = Math.PI * 0.04;
 
         scene.add(cameraGroup);
+        window.dispatchEvent(new CustomEvent('camera:ready'));
 
         // Hide loader overlay
         if (progressBar) progressBar.style.width = '100%';
@@ -194,11 +195,13 @@ import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
           const percent = Math.min(Math.round((xhr.loaded / xhr.total) * 100), 99);
           if (progressBar) progressBar.style.width = percent + '%';
           if (loaderText) loaderText.textContent = `LOADING NIKON 35MM [${percent}%]`;
+          window.dispatchEvent(new CustomEvent('page:loadprogress', { detail: { percent } }));
         }
       },
       (error) => {
         console.error('Error loading nikon_camera.glb:', error);
         if (loaderText) loaderText.textContent = 'OPTICAL LOAD ERROR';
+        window.dispatchEvent(new CustomEvent('camera:ready'));
       }
     );
   }

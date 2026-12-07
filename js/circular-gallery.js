@@ -11,9 +11,9 @@ import { Camera, Mesh, Plane, Program, Renderer, Texture, Transform } from 'ogl'
 export const CIRCULAR_GALLERY_ITEMS = [
   {
     image: 'assets/circular-gallery/item-1.jpg',
-    text: 'Cogent Labs // DocSphere',
-    title: 'Cogent Labs // Backend Engineering & DocSphere',
-    desc: 'Engineered DocSphere subscription SaaS platform with Django, DRF, JWT authentication, Celery background queues, Docker, and Stripe billing.',
+    text: 'Cogent Labs // SE Internship',
+    title: 'Cogent Labs // Software Engineering Internship',
+    desc: 'Engineered DocSphere subscription SaaS platform with Django, DRF, JWT authentication, Celery background queues, Docker, and Stripe billing. AI and backend Engineer onboarding tracks completed.',
     link: 'https://lnkd.in/p/gDpRj_v7'
   },
   {
@@ -36,13 +36,6 @@ export const CIRCULAR_GALLERY_ITEMS = [
     title: 'Manafa Technologies // Corporate Tech Immersion',
     desc: 'Academic-industry immersion focusing on Agile development lifecycles, scalable fintech architectures, and regulatory cybersecurity compliance.',
     link: 'https://lnkd.in/p/geZktYHf'
-  },
-  {
-    image: 'assets/circular-gallery/item-5.jpg',
-    text: 'Cogent Labs // Software Intern',
-    title: 'Cogent Labs // Software Engineering Intern Induction',
-    desc: 'Inducted into the Cogent Labs engineering cohort, transitioning from independent client solutions into high-throughput collaborative backends.',
-    link: 'https://lnkd.in/p/gh2paNt2'
   },
   {
     image: 'assets/circular-gallery/item-6-pdf.jpg',

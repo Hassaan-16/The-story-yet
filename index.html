@@ -13,9 +13,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261022" />
+  <link rel="stylesheet" href="css/style.css?v=20261207b" />
+  <!-- Critical Page Loader CSS to eliminate flash of unstyled content -->
+  <style>
+    .full-page-loader {
+      position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+      z-index: 999999; display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s ease;
+    }
+    .full-page-loader.is-fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .full-page-loader--yellow { background-color: #ffe500; }
+  </style>
 </head>
 <body class="marble-stipple">
+
+  <!-- Full Yellow Loading Screen for Overview -->
+  <div id="overviewLoadingScreen" class="full-page-loader full-page-loader--yellow" role="progressbar" aria-label="Loading The Story Yet" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="loader-content-wrap">
+      <h1 class="loader-brand-title">THE STORY YET</h1>
+      <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="overviewLoaderBar"></div>
+      </div>
+      <span class="loader-percent" id="overviewLoaderPercent">0%</span>
+    </div>
+  </div>
+  <script src="js/page-loader.js"></script>
 
   <div class="paper-texture-overlay" aria-hidden="true"></div>
   <div class="newspaper-halftone-bg" aria-hidden="true"></div>
@@ -154,8 +176,8 @@
     <!-- Interactive active milestone status bar -->
     <div class="featured-status-bar" id="galleryStatusBar">
       <div class="gallery-status-meta">
-        <h3 class="gallery-status-title" id="galleryActiveTitle">Cogent Labs // Backend Engineering &amp; DocSphere</h3>
-        <p class="gallery-status-desc" id="galleryActiveDesc">Engineered DocSphere subscription SaaS platform with Django, DRF, JWT authentication, Celery background queues, Docker, and Stripe billing.</p>
+        <h3 class="gallery-status-title" id="galleryActiveTitle">Cogent Labs // Software Engineering Internship</h3>
+        <p class="gallery-status-desc" id="galleryActiveDesc">Engineered DocSphere subscription SaaS platform with Django, DRF, JWT authentication, Celery background queues, Docker, and Stripe billing. AI and backend Engineer onboarding tracks completed.</p>
       </div>
       <div class="gallery-status-action">
         <a href="https://lnkd.in/p/gDpRj_v7" target="_blank" rel="noopener" class="btn-comic btn-comic--primary gallery-status-btn" id="galleryActiveLink">
@@ -188,6 +210,178 @@
         <span class="hint-pill">🔘 Sides: Skip</span>
         <span class="hint-pill">🔒 Position Locked</span>
       </div>
+    </div>
+  </section>
+
+  <div class="comic-halftone-band" aria-hidden="true"></div>
+
+  <!-- 3B. CURRENTLY WORKING ON -->
+  <section class="comic-showcase-section active-builds-section" id="currently-working">
+    <div class="comic-showcase-header">
+      <h2 class="comic-showcase-title comic-showcase-title--flanked">
+        <span class="showcase-title-star" aria-hidden="true">★</span>
+        <span class="showcase-title-text">&ldquo;Currently Working On&rdquo;</span>
+        <span class="showcase-title-star" aria-hidden="true">★</span>
+      </h2>
+      <p class="comic-showcase-sub">
+        Ongoing engineering builds, live deployments, and applied machine learning pipelines.
+      </p>
+    </div>
+
+    <div class="active-builds-grid">
+      <article class="comic-card active-build-card">
+        <div>
+          <h3 class="comic-card-title">DeepTrace Live</h3>
+          <p class="comic-card-subtitle">Gulf Oil Slick, Debris Sightings &amp; Forward Drift Walkthrough</p>
+          <p class="comic-card-abstract">
+            Interactive analyst walkthrough showcasing maritime debris and Gulf oil slick telemetry with stored vessel tracks, slick detections, and a 7-day forward drift trajectory window.
+          </p>
+        </div>
+        <div class="comic-card-footer active-build-actions">
+          <a href="https://deep-trace-live.vercel.app/" target="_blank" rel="noopener" class="btn-comic btn-comic--primary">
+            <span>LIVE APP</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://github.com/Hassaan-16/DeepTrace-Live" target="_blank" rel="noopener" class="btn-comic btn-comic--mono">
+            <span>GITHUB REPO</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="comic-card active-build-card">
+        <div>
+          <h3 class="comic-card-title">F1 Machine Learning Analytics</h3>
+          <p class="comic-card-subtitle">High-Velocity Lap Telemetry &amp; Race Outcome Forecasting</p>
+          <p class="comic-card-abstract">
+            End-to-end Formula 1 computational telemetry and machine learning pipeline ingesting FastF1 lap intervals, tire degradation curves, and sectoral pace data to forecast podium finishes and strategy windows.
+          </p>
+          <ul class="comic-tech-list">
+            <li class="comic-tech-tag">Python</li>
+            <li class="comic-tech-tag">FastF1 API</li>
+            <li class="comic-tech-tag">Scikit-Learn</li>
+            <li class="comic-tech-tag">Pandas &amp; NumPy</li>
+          </ul>
+        </div>
+        <div class="comic-card-footer active-build-actions">
+          <a href="https://github.com/Hassaan-16/FAST-F1-ML" target="_blank" rel="noopener" class="btn-comic btn-comic--mono">
+            <span>GITHUB REPO</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="comic-halftone-band" aria-hidden="true"></div>
+
+  <!-- 3C. BOOKS I RECOMMEND -->
+  <section class="comic-showcase-section books-recommend-section" id="books">
+    <div class="comic-showcase-header">
+      <div class="comic-showcase-tag">
+        <span class="comic-pulse-dot" aria-hidden="true"></span>
+        <span>READING ARCHIVE // CURATED SHELF</span>
+      </div>
+      <h2 class="comic-showcase-title comic-showcase-title--flanked">
+        <span class="showcase-title-star" aria-hidden="true">★</span>
+        <span class="showcase-title-text">&ldquo;Books I Recommend&rdquo;</span>
+        <span class="showcase-title-star" aria-hidden="true">★</span>
+      </h2>
+      <p class="comic-showcase-sub">
+        Essential reads across distributed data systems, software engineering craftsmanship, and literary storytelling.
+      </p>
+    </div>
+
+    <div class="books-shelf-grid">
+      <article class="book-card">
+        <div class="book-cover-frame">
+          <img src="assets/books/ddia.jpg" alt="Designing Data-Intensive Applications cover" class="book-cover-img" loading="lazy" />
+        </div>
+        <div class="book-card-body">
+          <h3 class="book-card-title">Designing Data-Intensive Applications</h3>
+          <p class="book-author-label">Martin Kleppmann</p>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <div class="book-cover-frame">
+          <img src="assets/books/sepa.jpg" alt="Software Engineering: A Practitioner's Approach cover" class="book-cover-img" loading="lazy" />
+        </div>
+        <div class="book-card-body">
+          <h3 class="book-card-title">Software Engineering: A Practitioner&rsquo;s Approach</h3>
+          <p class="book-author-label">Roger S. Pressman &amp; Bruce R. Maxim</p>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <div class="book-cover-frame">
+          <img src="assets/books/design-patterns.jpg" alt="Design Patterns: Elements of Reusable Object-Oriented Software cover" class="book-cover-img" loading="lazy" />
+        </div>
+        <div class="book-card-body">
+          <h3 class="book-card-title">Design Patterns: Elements of Reusable Object-Oriented Software</h3>
+          <p class="book-author-label">Erich Gamma, Richard Helm, Ralph Johnson &amp; John Vlissides (1994)</p>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <div class="book-cover-frame">
+          <img src="assets/books/kurose-ross.jpg" alt="Computer Networking: A Top-Down Approach (8th Edition) cover" class="book-cover-img" loading="lazy" />
+        </div>
+        <div class="book-card-body">
+          <h3 class="book-card-title">Computer Networking: A Top-Down Approach (8th Edition)</h3>
+          <p class="book-author-label">James F. Kurose &amp; Keith W. Ross</p>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <div class="book-cover-frame">
+          <img src="assets/books/outliers.jpg" alt="Outliers cover" class="book-cover-img" loading="lazy" />
+        </div>
+        <div class="book-card-body">
+          <h3 class="book-card-title">Outliers</h3>
+          <p class="book-author-label">Malcolm Gladwell</p>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <div class="book-cover-frame">
+          <img src="assets/books/alchemist.jpg" alt="The Alchemist cover" class="book-cover-img" loading="lazy" />
+        </div>
+        <div class="book-card-body">
+          <h3 class="book-card-title">The Alchemist</h3>
+          <p class="book-author-label">Paulo Coelho</p>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <div class="book-cover-frame">
+          <img src="assets/books/kite-runner.jpg" alt="The Kite Runner cover" class="book-cover-img" loading="lazy" />
+        </div>
+        <div class="book-card-body">
+          <h3 class="book-card-title">The Kite Runner</h3>
+          <p class="book-author-label">Khaled Hosseini</p>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <div class="book-cover-frame">
+          <img src="assets/books/splendid-suns.jpg" alt="A Thousand Splendid Suns cover" class="book-cover-img" loading="lazy" />
+        </div>
+        <div class="book-card-body">
+          <h3 class="book-card-title">A Thousand Splendid Suns</h3>
+          <p class="book-author-label">Khaled Hosseini</p>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <div class="book-cover-frame">
+          <img src="assets/books/mountains-echoed.jpg" alt="And the Mountains Echoed cover" class="book-cover-img" loading="lazy" />
+        </div>
+        <div class="book-card-body">
+          <h3 class="book-card-title">And the Mountains Echoed</h3>
+          <p class="book-author-label">Khaled Hosseini</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -698,6 +892,6 @@
   <script type="module" src="js/highlights-showcase.js?v=20261022"></script>
   <script type="module" src="js/ipod-player.js?v=20261022"></script>
   <script type="module" src="js/audio-dock.js?v=20261022"></script>
-  <script type="module" src="js/circular-gallery.js?v=20261022"></script>
+  <script type="module" src="js/circular-gallery.js?v=20261207"></script>
 </body>
 </html>

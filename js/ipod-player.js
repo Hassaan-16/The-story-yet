@@ -634,10 +634,17 @@ import { AUDIO_PLAYLIST } from './media-manifest.js';
         scene.add(ipodGroup);
 
         renderScreen();
+        window.dispatchEvent(new CustomEvent('ipod:ready'));
       },
-      undefined,
+      (xhr) => {
+        if (xhr && xhr.total > 0) {
+          const percent = (xhr.loaded / xhr.total) * 100;
+          window.dispatchEvent(new CustomEvent('page:loadprogress', { detail: { percent } }));
+        }
+      },
       (err) => {
         console.error('Error loading iPod GLB:', err);
+        window.dispatchEvent(new CustomEvent('ipod:ready'));
       }
     );
 
