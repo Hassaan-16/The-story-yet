@@ -19,15 +19,40 @@ import { initSpaRouter } from './spa-router.js';
         </li>
       `).join('');
 
+      const headHtml = (t.category || t.metric) ? `
+            <div class="comic-card-head comic-card-head--below-title">
+              ${t.category ? `<span class="comic-category-badge">${t.category}</span>` : ''}
+              ${t.metric ? `<div class="comic-metric-stamp">${t.metric}</div>` : ''}
+            </div>
+      ` : '';
+
+      const footerHtml = t.live ? `
+            <div class="comic-card-footer comic-card-footer--with-preview">
+              <a href="${t.live}" target="_blank" rel="noopener" class="comic-card-link comic-card-link--preview">
+                <span>LIVE PREVIEW</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <span class="comic-card-year">${t.year}</span>
+              <a href="${t.repo}" target="_blank" rel="noopener" class="comic-card-link">
+                <span>INSPECT REPO</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+      ` : `
+            <div class="comic-card-footer">
+              <span class="comic-card-year">${t.year}</span>
+              <a href="${t.repo}" target="_blank" rel="noopener" class="comic-card-link">
+                <span>INSPECT REPO</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+      `;
+
       return `
         <article class="comic-card">
           <div>
-            <div class="comic-card-head">
-              <span class="comic-category-badge">${t.category}</span>
-              <div class="comic-metric-stamp">${t.metric}</div>
-            </div>
-
             <h3 class="comic-card-title">${t.title}</h3>
+            ${headHtml}
             <p class="comic-card-subtitle">${t.subtitle}</p>
             <p class="comic-card-abstract">${t.abstract}</p>
           </div>
@@ -37,13 +62,7 @@ import { initSpaRouter } from './spa-router.js';
               ${techItems}
             </ul>
 
-            <div class="comic-card-footer">
-              <span class="comic-card-year">${t.year}</span>
-              <a href="${t.repo}" target="_blank" rel="noopener" class="comic-card-link">
-                <span>INSPECT REPO</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+            ${footerHtml}
           </div>
         </article>
       `;

@@ -58,14 +58,11 @@ const MHS_ARCHIVES = {
     {
       numeral: "I",
       title: "Formula One Telemetry & Predictive Analytics Engine",
-      subtitle: "High-Velocity Temporal Data Pipeline & Race Outcome Forecasting",
-      abstract: "An end-to-end computational telemetry engine architected to harvest high-frequency lap and sectoral telemetry from the FastF1 real-time API. Employs supervised machine learning ensembles to predict Grand Prix podium finishes and World Championship trajectories with an empirical accuracy of 82%. Complemented by an interactive analytical flight deck visualizing tire degradation curves, aerodynamic drag differentials, and telemetry overlays.",
-      category: "COMPUTATIONAL INTELLIGENCE & TELEMETRY",
+      subtitle: "Lap telemetry pipeline and race outcome prediction using FastF1",
+      abstract: "A Python pipeline that pulls lap and sector telemetry from the FastF1 API and trains scikit-learn models to predict podium finishes and championship standings. Includes visual plots for tire degradation and lap pace comparisons.",
       year: "MMXXVI · 2026",
-      metric: "82% ACCURACY",
-      metricDetail: "Predictive Championship Model",
-      tech: ["Python", "FastF1 API", "Scikit-Learn", "Pandas", "NumPy", "Matplotlib", "Telemetry Architecture"],
-      repo: "https://github.com/Hassaan-16"
+      tech: ["Python", "FastF1 API", "Scikit-Learn", "Pandas", "NumPy", "Matplotlib"],
+      repo: "https://github.com/Hassaan-16/FAST-F1-ML"
     },
     {
       numeral: "II",
@@ -81,51 +78,105 @@ const MHS_ARCHIVES = {
     },
     {
       numeral: "III",
-      title: "Predictive Bank Marketing & Customer Acquisition Engine",
-      subtitle: "High-Dimensional Data Transformation & Conversion Recall Modeling",
-      abstract: "Engineered an algorithmic classification pipeline evaluating the likelihood of customer subscription to long-term financial instruments. Designed and deployed nine mathematical data preprocessing, scaling, and categorical encoding pipelines across raw institutional banking records, attaining an optimal 70% recall rate to minimize lost enterprise opportunities.",
-      category: "PREDICTIVE MODELING & PATTERN RECOGNITION",
-      year: "MMXXV · 2025",
-      metric: "70% RECALL",
-      metricDetail: "Conversion Opportunity Capture",
-      tech: ["Scikit-Learn", "Python", "Pandas", "Dimensionality Reduction", "Feature Normalization"],
-      repo: "https://github.com/Hassaan-16"
+      title: "Intercept — ML-Based Weapon-Target Assignment Research Platform",
+      subtitle: "Real-Time 3D Visualization & Reinforcement Learning Research for the WTA Problem",
+      abstract: "A research project built to visualize machine learning approaches to the Weapon-Target Assignment (WTA) problem in real time. Simulates integrated air-and-missile defense scenarios using PyTorch PPO reinforcement learning alongside heuristic baselines, backed by a FastAPI server and an interactive Three.js 3D playback console with multi-objective Pareto sweeps and evaluation reporting.",
+      category: "REINFORCEMENT LEARNING & SIMULATION",
+      year: "MMXXVI · 2026",
+      metric: "ACTIVE RESEARCH",
+      metricDetail: "Real-Time WTA Visualization",
+      tech: ["Python", "PyTorch", "FastAPI", "Three.js", "JavaScript", "Reinforcement Learning", "pytest"],
+      repo: "https://github.com/Hassaan-16/Intercept"
     },
     {
       numeral: "IV",
       title: "Autonomous IoT Photo Booth Kiosk & Multi-Threaded Controller",
-      subtitle: "Debian Linux Kernel Space Embedded System with Hardware Actuator Fusion",
-      abstract: "A commercial-grade embedded computing system commissioned for production deployment, built upon a Raspberry Pi 4B running a hardened Debian Linux core. Integrates Sony IMX708 high-definition optical sensors with electro-mechanical hardware actuators via a multi-threaded asynchronous Python architecture. Paired with a client analytics telemetry console that automated manual workflow steps and curtailed operational cycle duration by 65%.",
-      category: "EMBEDDED HARDWARE & DISTRIBUTED SYSTEMS",
+      subtitle: "Raspberry Pi photo booth controller for hardware capture and printing",
+      abstract: "A production photo booth built on a Raspberry Pi 4B running Debian Linux. Uses multi-threaded Python to coordinate Sony IMX708 camera capture, hardware triggers, and local printing workflows with session logging.",
       year: "MMXXV · 2025",
-      metric: "65% LATENCY CUT",
-      metricDetail: "Workflow Automation Velocity",
       tech: ["Raspberry Pi 4B", "Debian Linux", "Sony IMX708 Sensors", "Multi-Threading", "Python", "Unix Sockets"],
-      repo: "https://github.com/Hassaan-16"
+      repo: "https://github.com/Hassaan-16/Photobooth"
     },
     {
       numeral: "V",
-      title: "Dynamic Electricity Consumption Planner & Load Optimizer",
-      subtitle: "Algorithmic Appliance Operational Scheduling & Peak Tariff Mitigation",
-      abstract: "A mathematical desktop utility formulated to construct mathematically optimal operating schedules for residential and industrial electrical appliances. Employs a custom load-shifting optimization heuristic that migrates energy-intensive cycles outside peak grid tariff windows, decreasing cumulative utility expenditure by up to 35%.",
-      category: "ALGORITHMIC OPTIMIZATION & ENERGY ANALYTICS",
-      year: "MMXXV · 2025",
-      metric: "35% BILL REDUCTION",
-      metricDetail: "Peak Grid Tariff Optimization",
-      tech: ["Python", "Optimization Algorithms", "Desktop GUI", "Applied Mathematics", "Energy Telemetry"],
-      repo: "https://github.com/Hassaan-16"
+      title: "Sentinel-8 — Offline HMAC One-Time Code Authentication Service",
+      subtitle: "Production Auth Code Generator for Offline Photobooth Clients & Printing APIs",
+      abstract: "A production authentication service deployed to generate deterministic 8-character HMAC-SHA256 one-time codes for two client photobooth applications. Integrated in an offline verification state using a shared secret and monotonically increasing ledger while connecting to APIs for printing workflows. Features a Node.js backend, Docker support, and an interactive 3D dashboard.",
+      category: "APPLIED CRYPTOGRAPHY & PRODUCTION SYSTEMS",
+      year: "MMXXVI · 2026",
+      metric: "IN PRODUCTION",
+      metricDetail: "2 Client Photobooth Apps",
+      tech: ["JavaScript", "Node.js", "HMAC-SHA256", "Docker", "HTML/CSS", "REST APIs", "Offline Auth"],
+      repo: "https://github.com/Hassaan-16/Sentinel-8",
+      live: "https://sentinel-8.vercel.app"
     },
     {
       numeral: "VI",
+      title: "BlackIce — AI SOC Copilot",
+      subtitle: "Collaborative AI-Assisted Security Operations Copilot",
+      abstract: "A collaborative Security Operations Center (SOC) copilot project built to support AI-assisted security monitoring, alert triage, and incident response workflows. Repository link provided for project reference.",
+      category: "CYBERSECURITY & AI OPERATIONS",
+      year: "MMXXVI · 2026",
+      metric: "SOC COPILOT",
+      metricDetail: "AI-Assisted SecOps",
+      tech: ["AI", "Cybersecurity", "SOC Workflows"],
+      repo: "https://github.com/Fatima-Ijaz/BlackIce-AI-SOC-Copilot"
+    },
+    {
+      numeral: "VII",
+      title: "Mood Transfer — VGG-19 Guided 3D LUT Color Grading",
+      subtitle: "Browser-based photo color grading using TensorFlow.js and VGG-19",
+      abstract: "A Digital Image Processing project built with Muhammad Shuja Jamal. Takes a content photo and a mood photo and transfers the palette, warmth, and tone directly in the browser using TensorFlow.js and VGG-19 to tune a 3D LUT and light grid. Supports side-by-side comparisons and .cube LUT export.",
+      year: "MMXXVI · 2026",
+      tech: ["TypeScript", "TensorFlow.js", "VGG-19", "Python", "CSS", "Vercel"],
+      repo: "https://github.com/slider79/mood-transfer",
+      live: "https://mood-transfer.vercel.app"
+    },
+    {
+      numeral: "VIII",
+      title: "Campus Ride Sharing Platform",
+      subtitle: "Full-stack student ride matching web app",
+      abstract: "A MERN web app for students to share rides around campus. Built with a React and Redux Toolkit frontend using Google Maps, connected to an Express and MongoDB REST API with JWT authentication.",
+      year: "MMXXVI · 2026",
+      tech: ["React 19", "Redux Toolkit", "Google Maps API", "Node.js", "Express", "MongoDB", "JWT"],
+      repo: "https://github.com/slider79/Campus-Ride-Sharing"
+    },
+    {
+      numeral: "IX",
+      title: "Trinity — Aviation Academy Enterprise CRM",
+      subtitle: "Training, CRM, and exam portal for EASA Part-66 and Part-145",
+      abstract: "A web platform for Trinity Aviation Academy covering EASA Part-66 modules and Part-145/Part-M recurrent certifications. Includes public, student, and admin portals built with React 19, Vite, and Bootstrap 5.",
+      year: "MMXXVI · 2026",
+      tech: ["React 19", "Vite", "Bootstrap 5", "JavaScript", "CSS", "REST APIs"],
+      repo: "https://github.com/Hassaan-16/Trinity---CRM",
+      live: "https://trinity-crm-three.vercel.app"
+    },
+    {
+      numeral: "X",
       title: "ANON — Anonymous Campus Rumor Mesh",
-      subtitle: "Self-Custodial Cryptographic Identity & Real-Time Consensus Verification Network",
-      abstract: "A privacy-preserving, peer-to-peer campus communication mesh engineered for verified students without intermediary tracking. Implements self-custodial identity with SHA-256 .edu verification, scrypt seed hashing, and an interactive Mana reward economy. Features real-time WebSockets communication, dynamic token-bucket rate limiting, and consensus-based rumor verification.",
-      category: "DISTRIBUTED NETWORKS & APPLIED CRYPTOGRAPHY",
+      subtitle: "Anonymous campus messaging app with verified .edu onboarding",
+      abstract: "A campus messaging app built around anonymous posting with .edu email verification, WebSocket updates, rate limiting, and community-based post verification. Uses React 18, Node.js, Express, and SQLite.",
       year: "MMXXV · 2025",
-      metric: "35% SPAM SUPPRESSION",
-      metricDetail: "Self-Custodial Consensus Mesh",
       tech: ["React 18", "Node.js", "Express", "WebSockets", "SQLite", "Tailwind CSS", "JWT", "Cryptography"],
       repo: "https://github.com/shobiShinobi/ANON-"
+    },
+    {
+      numeral: "XI",
+      title: "Predictive Bank Marketing & Customer Acquisition Engine",
+      subtitle: "Customer term-deposit subscription prediction pipeline",
+      abstract: "A scikit-learn classification pipeline trained on banking marketing data to predict whether a customer will subscribe to a long-term deposit. Compares preprocessing, scaling, and encoding steps focused on improving recall.",
+      year: "MMXXV · 2025",
+      tech: ["Scikit-Learn", "Python", "Pandas", "Dimensionality Reduction", "Feature Normalization"],
+      repo: "https://github.com/Hassaan-16"
+    },
+    {
+      numeral: "XII",
+      title: "Dynamic Electricity Consumption Planner & Load Optimizer",
+      subtitle: "Appliance scheduling utility to lower peak-hour electricity costs",
+      abstract: "A Python desktop utility that schedules household and appliance run times outside peak tariff hours using a load-shifting heuristic to reduce overall electricity bills.",
+      year: "MMXXV · 2025",
+      tech: ["Python", "Optimization Algorithms", "Desktop GUI", "Applied Mathematics", "Energy Telemetry"],
+      repo: "https://github.com/Hassaan-16"
     }
   ],
 
